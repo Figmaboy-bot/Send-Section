@@ -1,0 +1,431 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple-vivid: #6200EA;
+  --dark: #160a38;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--dark);
+}
+
+/* ── SEND MONEY ── */
+.send-money {
+  background: var(--dark);
+  padding: 100px 48px 0;
+  text-align: center;
+  overflow: visible;
+  position: relative;
+  min-height: 100vh;
+}
+
+.send-money h2 {
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 500;
+  color: white;
+  letter-spacing: -1.5px;
+  margin-bottom: 60px;
+}
+
+.send-phone-wrap {
+  display: inline-flex;
+  position: relative;
+  z-index: 2;
+  background: url('assets/Send bg.png') center center / cover no-repeat;
+  border-radius: 36px;
+  padding: 20px;
+}
+
+.send-to-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.recipient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.send-phone-wrap img {
+  width: 420px;
+  max-width: 90vw;
+  border-radius: 32px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+}
+
+.recipient-info {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.recipient-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.currency-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+}
+
+.amount-box {
+  width: 100%;
+}
+
+.amount-input {
+  width: 100%;
+}
+
+/* ── FLAG CIRCLES ── */
+.flag-scatter {
+  position: relative;
+  height: 280px;
+  margin-top: -20px;
+  overflow: hidden;
+}
+
+.flag-circle {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.flag-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── PHONE UI ── */
+.phone-ui {
+  width: 380px;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.pu-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fees-card {
+  border-radius: 20px;
+  gap: 8px;
+}
+
+.send-btn {
+  width: 100%;
+  padding: 18px;
+  background: #6714ff;
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.send-btn:hover { background: #7c2fff; }
+.send-btn:active { transform: scale(0.98); }
+
+.pu-label {
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+  margin: 0;
+}
+
+/* Recipient */
+.recipient-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recipient-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e1d0ff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.recipient-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipient-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.recipient-name {
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+}
+
+.recipient-handle {
+  color: #79838a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.change-btn {
+  background: #6714ff;
+  color: white;
+  border: none;
+  border-radius: 28px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.change-btn:hover { background: #7c2fff; }
+
+/* Currency Tabs */
+.currency-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.ctab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 100px;
+  border: none;
+  background: rgba(248, 248, 248, 0.1);
+  color: white;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ctab img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ctab.active {
+  background: #6714ff;
+}
+
+.ctab:not(.active):hover {
+  background: rgba(248, 248, 248, 0.18);
+}
+
+/* Amount */
+.amount-box {
+  background: rgba(248, 248, 248, 0.1);
+  border-radius: 20px;
+  height: 96px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 6px;
+}
+
+.curr-symbol {
+  font-size: 34px;
+  color: #bcc1c4;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.amount-input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 34px;
+  font-weight: 600;
+  color: white;
+  font-family: inherit;
+  letter-spacing: -0.93px;
+}
+
+.amount-input::placeholder { color: #bcc1c4; }
+
+/* Message */
+.message-box {
+  background: rgba(248, 248, 248, 0.1);
+  border-radius: 100px;
+  height: 50px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 8px;
+}
+
+.msg-input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+}
+
+.msg-input::placeholder { color: #9aa2a7; }
+.msg-input:focus { color: white; }
+
+.emoji-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.emoji-btn:hover { opacity: 1; }
+
+.emoji-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Emoji Picker */
+.emoji-picker {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: #2a1a50;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.emoji-picker button {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.emoji-picker button:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Fees */
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fee-row > span:first-child {
+  color: #bcc1c4;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+}
+
+.fee-val {
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.93px;
+}
+
+.fee-duration {
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.93px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .send-money { padding: 60px 24px 0; }
+  .send-phone-wrap { border-radius: 24px; padding: 20px 16px; }
+  .phone-ui { width: 100%; }
+}
